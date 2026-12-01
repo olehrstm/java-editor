@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE RSyntaxTheme SYSTEM "theme.dtd">
+
+<!--
+	One Dark theme for RSyntaxTextArea.
+
+	Colours taken from the "One Dark" editor colour scheme (one_dark.xml) of
+	https://github.com/one-dark/jetbrains-one-dark-theme
+
+	Original theme: ISC License, Copyright (c) 2025-2026, Mark Skelton.
+	Permission to use, copy, modify, and/or distribute this software for any
+	purpose with or without fee is hereby granted, provided that the above
+	copyright notice and this permission notice appear in all copies.
+
+	Palette:
+	  background  #282c34    foreground  #abb2bf    comment  #5c6370
+	  purple      #c678dd    blue        #61afef    cyan     #56b6c2
+	  green       #98c379    red         #e06c75    orange   #d19a66
+	  yellow      #e5c07b
+
+	Elements marked "(no One Dark equivalent)" have no counterpart in the
+	JetBrains scheme; their colours are chosen from the palette above.
+-->
+<RSyntaxTheme version="1.0">
+
+    <!-- Omitting baseFont uses a system-appropriate monospaced font.
+         One Dark is usually paired with JetBrains Mono, if it is installed: -->
+    <!--<baseFont family="JetBrains Mono" size="14"/>-->
+
+    <!-- General editor colors. -->
+    <background color="282c34"/>                                  <!-- TEXT background -->
+    <caret color="528bff"/>                                       <!-- CARET_COLOR -->
+    <selection useFG="false" bg="404859" roundedEdges="false"/>   <!-- SELECTION_BACKGROUND -->
+    <currentLineHighlight color="2c313c" fade="false"/>           <!-- CARET_ROW_COLOR -->
+    <tabLine color="3b4048"/>                                     <!-- INDENT_GUIDE -->
+    <marginLine fg="606368"/>                                     <!-- RIGHT_MARGIN_COLOR -->
+    <markAllHighlight color="42557b"/>                            <!-- SEARCH_RESULT_ATTRIBUTES -->
+    <markOccurrencesHighlight color="353940" border="false"/>     <!-- IDENTIFIER_UNDER_CARET_ATTRIBUTES -->
+    <matchedBracket fg="515a6b" bg="515a6b" highlightBoth="true" animate="false"/> <!-- MATCHED_BRACE_ATTRIBUTES -->
+    <hyperlinks fg="c678dd"/>                                     <!-- HYPERLINK_ATTRIBUTES -->
+    <secondaryLanguages>                                           <!-- (no One Dark equivalent) -->
+        <language index="1" bg="2c313a"/>
+        <language index="2" bg="2b3229"/>
+        <language index="3" bg="332b30"/>
+    </secondaryLanguages>
+
+    <!-- Gutter styling. -->
+    <gutterBackground color="282c34"/>                            <!-- GUTTER_BACKGROUND -->
+    <gutterBorder color="282c34"/>                                <!-- JetBrains draws no gutter border -->
+    <lineNumbers fg="495162" currentFG="737984"/>                 <!-- LINE_NUMBERS_COLOR, LINE_NUMBER_ON_CARET_ROW_COLOR -->
+    <!-- No bg attribute: RSyntaxTextArea 3.x's DTD rejects it, and the fold area already uses the gutter background. -->
+    <foldIndicator fg="495162" armedFg="737984" iconBg="282c34" iconArmedBg="2c313c"/>
+    <iconRowHeader activeLineRange="528bff" inheritsGutterBG="true"/>
+
+    <!-- Syntax tokens. -->
+    <tokenStyles>
+        <style token="IDENTIFIER" fg="abb2bf"/>                     <!-- DEFAULT_IDENTIFIER -->
+        <style token="RESERVED_WORD" fg="c678dd"/>                  <!-- DEFAULT_KEYWORD -->
+        <style token="RESERVED_WORD_2" fg="c678dd"/>
+        <style token="ANNOTATION" fg="e5c07b"/>                     <!-- ANNOTATION_NAME_ATTRIBUTES -->
+        <style token="COMMENT_DOCUMENTATION" fg="5c6370"/>          <!-- DEFAULT_DOC_COMMENT -->
+        <style token="COMMENT_EOL" fg="5c6370"/>                    <!-- DEFAULT_LINE_COMMENT -->
+        <style token="COMMENT_MULTILINE" fg="5c6370"/>              <!-- DEFAULT_BLOCK_COMMENT -->
+        <style token="COMMENT_KEYWORD" fg="c678dd"/>                <!-- DEFAULT_DOC_COMMENT_TAG (@param, @return) -->
+        <style token="COMMENT_MARKUP" fg="5c6370"/>                 <!-- HTML inside Javadoc: kept as comment -->
+        <!-- In RSyntaxTextArea's Java highlighter, FUNCTION marks JDK class names
+             (String, Math, List, ...), so it gets DEFAULT_CLASS_NAME's yellow.
+             For languages where FUNCTION means built-in functions (C, PHP, JavaScript),
+             One Dark's function blue would be 61afef. -->
+        <style token="FUNCTION" fg="e5c07b"/>                       <!-- DEFAULT_CLASS_NAME -->
+        <style token="DATA_TYPE" fg="c678dd"/>                      <!-- int, void, ...: keywords in JetBrains -->
+        <style token="LITERAL_BOOLEAN" fg="c678dd"/>                <!-- true, false: keywords in JetBrains -->
+        <style token="LITERAL_NUMBER_DECIMAL_INT" fg="d19a66"/>     <!-- DEFAULT_NUMBER -->
+        <style token="LITERAL_NUMBER_FLOAT" fg="d19a66"/>
+        <style token="LITERAL_NUMBER_HEXADECIMAL" fg="d19a66"/>
+        <style token="LITERAL_STRING_DOUBLE_QUOTE" fg="98c379"/>    <!-- DEFAULT_STRING -->
+        <style token="LITERAL_CHAR" fg="98c379"/>
+        <style token="LITERAL_BACKQUOTE" fg="98c379"/>
+        <style token="MARKUP_TAG_DELIMITER" fg="abb2bf"/>           <!-- XML_TAG / HTML_TAG -->
+        <style token="MARKUP_TAG_NAME" fg="e06c75"/>                <!-- XML_TAG_NAME / HTML_TAG_NAME -->
+        <style token="MARKUP_TAG_ATTRIBUTE" fg="d19a66"/>           <!-- XML_ATTRIBUTE_NAME -->
+        <style token="MARKUP_TAG_ATTRIBUTE_VALUE" fg="98c379"/>     <!-- HTML_ATTRIBUTE_VALUE -->
+        <style token="MARKUP_COMMENT" fg="5c6370"/>
+        <style token="MARKUP_DTD" fg="abb2bf"/>                     <!-- XML_PROLOGUE -->
+        <style token="MARKUP_PROCESSING_INSTRUCTION" fg="abb2bf"/>  <!-- XML_PROLOGUE -->
+        <style token="MARKUP_CDATA" fg="abb2bf"/>
+        <style token="MARKUP_CDATA_DELIMITER" fg="c678dd"/>         <!-- (no One Dark equivalent) -->
+        <style token="MARKUP_ENTITY_REFERENCE" fg="e06c75"/>        <!-- XML_ENTITY_REFERENCE -->
+        <style token="OPERATOR" fg="abb2bf"/>                       <!-- DEFAULT_OPERATION_SIGN: plain text -->
+        <style token="PREPROCESSOR" fg="e5c07b"/>                   <!-- DEFAULT_METADATA -->
+        <style token="REGEX" fg="56b6c2"/>                          <!-- JS.REGEXP -->
+        <style token="SEPARATOR" fg="abb2bf"/>                      <!-- braces, brackets, ; , . -->
+        <style token="VARIABLE" fg="e06c75"/>                       <!-- DEFAULT_GLOBAL_VARIABLE -->
+        <style token="WHITESPACE" fg="4b575f"/>                     <!-- WHITESPACES (visible whitespace) -->
+
+        <style token="ERROR_IDENTIFIER" fg="abb2bf" bg="9b3636"/>   <!-- BAD_CHARACTER -->
+        <style token="ERROR_NUMBER_FORMAT" fg="abb2bf" bg="9b3636"/>
+        <style token="ERROR_STRING_DOUBLE" fg="abb2bf" bg="9b3636"/>
+        <style token="ERROR_CHAR" fg="abb2bf" bg="9b3636"/>
+    </tokenStyles>
+
+</RSyntaxTheme>

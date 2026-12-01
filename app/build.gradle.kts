@@ -15,6 +15,13 @@ version = providers
 dependencies {
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
+    implementation(libs.logback)
+    implementation(libs.slf4j)
+
+    implementation(libs.flatlaf)
+    implementation(libs.flatlaf.intellij.themes)
+    implementation(libs.flatlaf.jetbrains.mono)
+    implementation(libs.rsyntaxtextarea)
 }
 
 testing {
