@@ -23,6 +23,7 @@ dependencies {
     implementation(libs.flatlaf)
     implementation(libs.flatlaf.intellij.themes)
     implementation(libs.flatlaf.jetbrains.mono)
+    implementation(libs.flatlaf.extras)
     implementation(libs.rsyntaxtextarea)
 }
 
