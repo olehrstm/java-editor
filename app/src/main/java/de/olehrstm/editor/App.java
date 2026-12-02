@@ -13,6 +13,7 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
+import javax.swing.KeyStroke;
 import javax.swing.SwingUtilities;
 import java.awt.BorderLayout;
 import java.awt.event.ActionListener;
@@ -65,11 +66,13 @@ public class App extends JFrame {
 
     private JMenuBar createMenuBar() {
         JMenu file = new JMenu("File");
-        file.add(item("New", _ -> this.editor.newFile()));
-        file.add(item("Open", _ -> this.editor.openFile()));
+        file.add(item("New", _ -> this.editor.newFile(), KeyStroke.getKeyStroke("ctrl N")));
+        file.add(item("Open", _ -> this.editor.openFile(), KeyStroke.getKeyStroke("ctrl O")));
         file.addSeparator();
         file.add(item("Save", _ -> this.editor.saveFile(false)));
         file.add(item("Save as", _ -> this.editor.saveFile(true)));
+        file.add(item("Save", _ -> this.editor.saveFile(false), KeyStroke.getKeyStroke("ctrl S")));
+        file.add(item("Save as", _ -> this.editor.saveFile(true), KeyStroke.getKeyStroke("ctrl shift S")));
         file.addSeparator();
         file.add(item("Exit", _ -> exitApp()));
 
@@ -108,8 +111,15 @@ public class App extends JFrame {
     }
 
     private JMenuItem item(String text, ActionListener action) {
+        return item(text, action, null);
+    }
+
+    private JMenuItem item(String text, ActionListener action, KeyStroke keyStroke) {
         JMenuItem item = new JMenuItem(text);
         item.addActionListener(action);
+        if (keyStroke != null) {
+            item.setAccelerator(keyStroke);
+        }
 
         return item;
     }
