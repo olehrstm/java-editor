@@ -11,23 +11,28 @@ import org.fife.ui.rtextarea.RTextScrollPane;
 
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JSplitPane;
 import java.awt.BorderLayout;
 import java.awt.Font;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 
 public class EditorPanel extends JPanel {
 
+    private static final Font FONT = new Font(FlatJetBrainsMonoFont.FAMILY, Font.PLAIN, 16);
     private static final SystemFileChooser.FileFilter JAVA_FILES = new SystemFileChooser.FileNameExtensionFilter("Java files", "java");
     private static int untitledCount;
 
     @Getter
-    private final TextEditorPane editorPane;
+    private final TextEditorPane editorPane = new TextEditorPane();
+
+    @Getter
+    private final RunPanel runPanel = new RunPanel();
 
     public EditorPanel() {
         super(new BorderLayout());
 
-        this.editorPane = new TextEditorPane();
         this.editorPane.setSyntaxEditingStyle(SyntaxConstants.SYNTAX_STYLE_JAVA);
         this.editorPane.setCodeFoldingEnabled(true);
         this.editorPane.setAntiAliasingEnabled(true);
@@ -47,12 +52,13 @@ public class EditorPanel extends JPanel {
             Dialogs.showError(this, "An error occurred while loading the editor theme", exception);
         }
 
-        Font jetBrainsMono = new Font(FlatJetBrainsMonoFont.FAMILY, Font.PLAIN, 16);
-        this.editorPane.setFont(jetBrainsMono);
+        this.editorPane.setFont(FONT);
         this.editorPane.setFractionalFontMetricsEnabled(true);
-        scrollPane.getGutter().setLineNumberFont(jetBrainsMono);
+        scrollPane.getGutter().setLineNumberFont(FONT);
 
-        add(scrollPane, BorderLayout.CENTER);
+        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, scrollPane, this.runPanel);
+        split.setResizeWeight(0.75);
+        add(split, BorderLayout.CENTER);
     }
 
     public void newFile() {
@@ -98,6 +104,14 @@ public class EditorPanel extends JPanel {
         } catch (IOException exception) {
             Dialogs.showError(this, "An error occurred while opening the file", exception);
         }
+    }
+
+    public void runFile() {
+        if ((this.editorPane.isDirty() || !this.editorPane.isLocalAndExists()) && !saveFile(false)) {
+            return;
+        }
+
+        this.runPanel.run(Path.of(this.editorPane.getFileFullPath()));
     }
 
     public boolean saveFile(boolean saveAs) {
