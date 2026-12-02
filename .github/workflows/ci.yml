@@ -25,7 +25,7 @@ jobs:
       with:
         java-version: '25'
         distribution: temurin
-    - uses: gradle/actions/setup-gradle@v5   # check for the latest major
+    - uses: gradle/actions/setup-gradle@v6
     - run: ./gradlew build --stacktrace
     - uses: actions/upload-artifact@v7
       with:
@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-latest ]   # TODO: ubuntu-latest / macos-latest
+        os: [ windows-latest ] # TODO: ubuntu-latest / macos-latest
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
@@ -48,7 +48,7 @@ jobs:
       with:
         java-version: '25'
         distribution: temurin
-    - uses: gradle/actions/setup-gradle@v5
+    - uses: gradle/actions/setup-gradle@v6
     - run: ./gradlew portableZip --stacktrace
       shell: bash
     - uses: actions/upload-artifact@v7
@@ -87,7 +87,7 @@ jobs:
       matrix:
         include:
         - os: ubuntu-latest
-          task: assemble          # tests already ran in `build`
+          task: assemble
           files: app/build/libs/java-editor-*.jar
         - os: windows-latest
           task: portableZip
@@ -104,7 +104,7 @@ jobs:
       with:
         java-version: '25'
         distribution: temurin
-    - uses: gradle/actions/setup-gradle@v5
+    - uses: gradle/actions/setup-gradle@v6
     - run: ./gradlew ${{ matrix.task }} -Prelease --stacktrace
       shell: bash
     - name: Upload to release
