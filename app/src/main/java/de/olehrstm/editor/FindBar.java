@@ -23,6 +23,7 @@ public class FindBar extends JToolBar {
 
     public FindBar(RTextArea textArea) {
         this.textArea = textArea;
+        setFloatable(false);
 
         JButton nextButton = new JButton("Find Next");
         nextButton.addActionListener(_ -> find(true));
