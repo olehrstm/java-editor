@@ -58,5 +58,5 @@ jobs:
       run: |
         gh release upload \
           "${{ steps.release.outputs.tag_name }}" \
-          build/libs/*.jar \
+          app/build/libs/*.jar \
           --clobber
