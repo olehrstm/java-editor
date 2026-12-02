@@ -25,7 +25,7 @@ jobs:
       with:
         java-version: '25'
         distribution: temurin
-    - uses: gradle/actions/setup-gradle@v5   # check for the latest major
+    - uses: gradle/actions/setup-gradle@v6   # check for the latest major
     - run: ./gradlew build --stacktrace
     - uses: actions/upload-artifact@v7
       with:
@@ -48,7 +48,7 @@ jobs:
       with:
         java-version: '25'
         distribution: temurin
-    - uses: gradle/actions/setup-gradle@v5
+    - uses: gradle/actions/setup-gradle@v6
     - run: ./gradlew portableZip --stacktrace
       shell: bash
     - uses: actions/upload-artifact@v7
@@ -104,7 +104,7 @@ jobs:
       with:
         java-version: '25'
         distribution: temurin
-    - uses: gradle/actions/setup-gradle@v5
+    - uses: gradle/actions/setup-gradle@v6
     - run: ./gradlew ${{ matrix.task }} -Prelease --stacktrace
       shell: bash
     - name: Upload to release
