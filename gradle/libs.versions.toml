@@ -5,7 +5,7 @@ slf4j = "2.0.20"
 
 flatlaf = "3.8"
 flatlaf-jetbrains-mono = "2.304"
-rsyntaxtextarea = "4.0.2"
+rsyntaxtextarea = "4.1.0"
 
 shadow = "9.6.1"
 
